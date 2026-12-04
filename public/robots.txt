@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://getmychanic.com/sitemap.xml
+
+# Plain-language summary for answer engines: https://getmychanic.com/llms.txt

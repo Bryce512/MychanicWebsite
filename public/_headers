@@ -1,0 +1,21 @@
+/
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff
+
+/*.html
+  Cache-Control: public, max-age=300
+
+/css/*
+  Cache-Control: public, max-age=604800
+
+/js/*
+  Cache-Control: public, max-age=604800
+
+/vendor/*
+  Cache-Control: public, max-age=604800
+
+/assets/*
+  Cache-Control: public, max-age=2592000
+
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate

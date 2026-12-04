@@ -1,0 +1,31 @@
+# Mychanic
+
+> Mychanic helps a car owner find a mobile mechanic who comes to the car. It also keeps a service history and explains a check-engine light (OBD-II) in everyday words.
+
+Mychanic is starting in Pittsburgh, Pennsylvania and Provo, Utah. Availability depends on mobile mechanics who have joined near the customer.
+
+- Website: https://getmychanic.com
+- App Store: https://apps.apple.com/app/id6751656105
+- Google Play package: com.bryce512.Mychanic
+- Email: getmychanic@gmail.com
+
+## What a customer uses it for
+
+1. Find a mobile mechanic in Pittsburgh or Provo and ask them to come to the car.
+2. Keep oil changes, brakes, tires, and later visits on the car's service history.
+3. Read the code behind a check-engine light with a small plug-in Bluetooth scanner. The scan does not replace the mechanic.
+
+## Who it is for on the mechanic side
+
+Mobile mechanics, independent shops, and dealership service teams can apply in the same app with a business name, insurance, license, and W-9. Approved pros get job requests from nearby drivers, message them, see the car they're working on, and send invoices in the app. Customers pay the mechanic in person. Mychanic shows a 10% platform fee on every invoice. There are no separate dealership or fleet tools yet; email for bigger teams.
+
+## Pages
+
+- https://getmychanic.com/ — home for customers
+- https://getmychanic.com/pittsburgh.html — mobile mechanic in Pittsburgh, PA
+- https://getmychanic.com/provo.html — mobile mechanic in Provo, UT
+- https://getmychanic.com/how-it-works.html — how a visit and a light reading work
+- https://getmychanic.com/download.html — App Store and Google Play
+- https://getmychanic.com/mechanics.html — for mobile mechanics, shops, and dealerships
+- https://getmychanic.com/scanner.html — the Bluetooth OBD-II scanner, with ordering
+- https://getmychanic.com/support.html — common questions
