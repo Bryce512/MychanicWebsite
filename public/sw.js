@@ -1,4 +1,4 @@
-var CACHE = "mychanic-v4";
+var CACHE = "mychanic-v5";
 var PRECACHE = [
   "/vendor/bootstrap.min.css?v=4",
   "/css/styles.css?v=4",
@@ -42,7 +42,8 @@ self.addEventListener("fetch", function (event) {
   var isDocument =
     request.mode === "navigate" ||
     url.pathname === "/" ||
-    url.pathname.endsWith(".html");
+    url.pathname.endsWith(".html") ||
+    !/\.[a-z0-9]+$/i.test(url.pathname);
 
   if (isDocument) {
     event.respondWith(

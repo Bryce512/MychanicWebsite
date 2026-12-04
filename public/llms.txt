@@ -22,10 +22,10 @@ Mobile mechanics, independent shops, and dealership service teams can apply in t
 ## Pages
 
 - https://getmychanic.com/ — home for customers
-- https://getmychanic.com/pittsburgh.html — mobile mechanic in Pittsburgh, PA
-- https://getmychanic.com/provo.html — mobile mechanic in Provo, UT
-- https://getmychanic.com/how-it-works.html — how a visit and a light reading work
-- https://getmychanic.com/download.html — App Store and Google Play
-- https://getmychanic.com/mechanics.html — for mobile mechanics, shops, and dealerships
-- https://getmychanic.com/scanner.html — the Bluetooth OBD-II scanner, with ordering
-- https://getmychanic.com/support.html — common questions
+- https://getmychanic.com/pittsburgh — mobile mechanic in Pittsburgh, PA
+- https://getmychanic.com/provo — mobile mechanic in Provo, UT
+- https://getmychanic.com/how-it-works — how a visit and a light reading work
+- https://getmychanic.com/download — App Store and Google Play
+- https://getmychanic.com/mechanics — for mobile mechanics, shops, and dealerships
+- https://getmychanic.com/scanner — the Bluetooth OBD-II scanner, with ordering
+- https://getmychanic.com/support — common questions

@@ -137,8 +137,8 @@ async function stripeCheckout(order, origin) {
     : String(order.country || "US").slice(0, 2).toUpperCase();
   const body = formBody({
     mode: "payment",
-    success_url: origin + "/scanner.html?order=paid&session_id={CHECKOUT_SESSION_ID}",
-    cancel_url: origin + "/scanner.html?order=cancelled",
+    success_url: origin + "/scanner?order=paid&session_id={CHECKOUT_SESSION_ID}",
+    cancel_url: origin + "/scanner?order=cancelled",
     customer_email: order.email,
     "line_items[0][quantity]": order.quantity,
     "line_items[0][price_data][currency]": "usd",
@@ -189,7 +189,7 @@ async function squareCheckout(order, origin) {
       idempotency_key: crypto.randomUUID(),
       description: "Mychanic scanner",
       checkout_options: {
-        redirect_url: origin + "/scanner.html?order=paid",
+        redirect_url: origin + "/scanner?order=paid",
         ask_for_shipping_address: false,
       },
       pre_populated_data: {
@@ -265,10 +265,24 @@ function orderFrom(body) {
 
 function safeFile(urlPath) {
   const decoded = decodeURIComponent(urlPath.split("?")[0]);
-  const requested = decoded === "/" ? "/index.html" : decoded;
-  const file = path.normalize(path.join(ROOT, requested));
+  let requested = decoded === "/" ? "/index.html" : decoded;
+  if (requested.length > 1 && requested.endsWith("/")) {
+    requested = requested.slice(0, -1);
+  }
+  let file = path.normalize(path.join(ROOT, requested));
   if (!file.startsWith(ROOT)) return null;
   if (path.basename(file).startsWith(".env")) return null;
+  if (
+    fs.existsSync(file) &&
+    fs.statSync(file).isFile()
+  ) {
+    return file;
+  }
+  // Firebase-style clean URLs: /mechanics -> mechanics.html
+  if (!path.extname(requested)) {
+    const withHtml = path.normalize(path.join(ROOT, requested + ".html"));
+    if (withHtml.startsWith(ROOT) && fs.existsSync(withHtml)) return withHtml;
+  }
   return file;
 }
 
@@ -322,6 +336,17 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method !== "GET" && req.method !== "HEAD") {
       send(res, 405, { error: "Method not allowed." });
+      return;
+    }
+
+    // Prefer extensionless paths: /mechanics.html -> /mechanics
+    if (
+      url.pathname.length > 1 &&
+      url.pathname.toLowerCase().endsWith(".html")
+    ) {
+      const clean = url.pathname.slice(0, -5) + (url.search || "");
+      res.writeHead(301, { Location: clean === "/index" ? "/" : clean });
+      res.end();
       return;
     }
 
